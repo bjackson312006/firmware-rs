@@ -66,6 +66,8 @@ pub struct PowerDim;
 pub struct ResistanceDim;
 pub struct TemperatureDim;
 pub struct TemperatureChangeDim;
+pub struct CelsiusDim;
+pub struct KelvinDim;
 
 /// R * I = V
 impl MulDim<CurrentDim> for ResistanceDim { type Output = VoltageDim; }
@@ -99,6 +101,10 @@ impl SubDim<TemperatureDim> for TemperatureDim { type Output = TemperatureChange
 
 // NO Temperature + Temperature = Temperature! On purpose!
 impl AddDim<TemperatureDim> for TemperatureDim { type Output = TemperatureDim; }
+
+impl AddDim<CelsiusDim> for CelsiusDim { type Output = CelsiusDim; }
+
+impl AddDim<KelvinDim> for KelvinDim { type Output = KelvinDim; }
 
 /// TemperatureChange + TemperatureChange = TemperatureChange
 impl AddDim<TemperatureChangeDim> for TemperatureChangeDim { type Output = TemperatureChangeDim; }

@@ -21,6 +21,12 @@ pub use temperature_change::*;
 pub(crate) mod power;
 pub use power::*;
 
+pub(crate) mod celsius;
+pub use celsius::*;
+
+pub(crate) mod kelvin;
+pub use kelvin::*;
+
 // u_TODO make a tests module or something that runs at compile time to make sure certain things don't compile/get rejected
 // e.g., try doing Temperature + Temperature and make sure that gets rejected at compile time
 
