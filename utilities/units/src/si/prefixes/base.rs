@@ -67,3 +67,72 @@ impl<Dim> Base<Dim> {
     pub const fn into_femto(self) -> Femto<Dim> { Femto::new(self.as_f32() * const {Scaler::Femto.inverse()}) }
     pub const fn into_atto(self) -> Atto<Dim> { Atto::new(self.as_f32()    * const {Scaler::Atto.inverse()}) }
 }
+
+/// Const arithmetic impls.
+impl<Dim> Base<Dim> {
+    pub const fn add(self, rhs: Self) -> Self { Self::from_base(self.as_f32() + rhs.as_f32()) }
+    pub const fn sub(self, rhs: Self) -> Self { Self::from_base(self.as_f32() - rhs.as_f32()) }
+    pub const fn rem(self, rhs: Self) -> Self { Self::from_base(self.as_f32() % rhs.as_f32()) }
+    pub const fn neg(self) -> Self { Self::from_base(-self.as_f32()) }
+}
+
+impl<Dim> Add for Base<Dim> {
+    type Output = Self;
+    fn add(self, rhs: Self) -> Self::Output { Base::add(self, rhs) }
+}
+
+impl<Dim> Sub for Base<Dim> {
+    type Output = Self;
+    fn sub(self, rhs: Self) -> Self::Output { Base::sub(self, rhs) }
+}
+
+impl<Dim> Rem for Base<Dim> {
+    type Output = Self;
+    fn rem(self, rhs: Self) -> Self::Output { Base::rem(self, rhs) }
+}
+
+impl<Dim> Neg for Base<Dim> {
+    type Output = Self;
+    fn neg(self) -> Self::Output { Base::neg(self) }
+}
+
+/// Special const arithmetic impls for `mul()` and `div()`. 
+/// They are special to handle special-case unit type changes when different units are multiplied/divided together (i.e., Current * Resistance should output a Voltage).
+impl<Dim> Base<Dim> {
+    pub const fn mul<RhsDim>(self, rhs: Base<RhsDim>) -> Base<<Dim as MulDim<RhsDim>>::Output> 
+    where 
+        Dim: MulDim<RhsDim>,
+    { 
+        Base::from_base(self.as_f32() * rhs.as_f32()) 
+    }
+
+
+    pub const fn div<RhsDim>(self, rhs: Base<RhsDim>) -> Base<<Dim as DivDim<RhsDim>>::Output> 
+    where 
+        Dim: DivDim<RhsDim>,
+    { 
+        Base::from_base(self.as_f32() / rhs.as_f32()) 
+    }
+}
+
+impl<Dim, RhsDim> Mul<Base<RhsDim>> for Base<Dim>
+where
+    Dim: MulDim<RhsDim>,
+{
+    type Output = Base<<Dim as MulDim<RhsDim>>::Output>;
+
+    fn mul(self, rhs: Base<RhsDim>) -> Self::Output {
+        Base::mul(self, rhs)
+    }
+}
+
+impl<Dim, RhsDim> Div<Base<RhsDim>> for Base<Dim>
+where
+    Dim: DivDim<RhsDim>,
+{
+    type Output = Base<<Dim as DivDim<RhsDim>>::Output>;
+
+    fn div(self, rhs: Base<RhsDim>) -> Self::Output {
+        Base::div(self, rhs)
+    }
+}

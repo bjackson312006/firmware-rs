@@ -1,5 +1,6 @@
-
 use core::marker::PhantomData;
+use core::ops::{Mul, Div, Add, Sub, Rem, Neg};
+use crate::dims::{MulDim, DivDim};
 
 mod exa;
 pub use exa::*;
