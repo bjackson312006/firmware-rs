@@ -71,6 +71,73 @@ impl<Dim, P: Prefix> Quantity<Dim, P> {
     pub const fn into_prefix<Q: Prefix>(self) -> Quantity<Dim, Q> { self.as_prefix() }
 }
 
+/// Non-consuming converters.
 impl<Dim, P: Prefix> Quantity<Dim, P> {
+    pub const fn as_exa(&self) -> Quantity<Dim, super::Exa> { self.as_prefix() }
+    pub const fn as_peta(&self) -> Quantity<Dim, super::Peta> { self.as_prefix() }
+    pub const fn as_tera(&self) -> Quantity<Dim, super::Tera> { self.as_prefix() }
+    pub const fn as_giga(&self) -> Quantity<Dim, super::Giga> { self.as_prefix() }
+    pub const fn as_mega(&self) -> Quantity<Dim, super::Mega> { self.as_prefix() }
+    pub const fn as_kilo(&self) -> Quantity<Dim, super::Kilo> { self.as_prefix() }
+    pub const fn as_hecto(&self) -> Quantity<Dim, super::Hecto> { self.as_prefix() }
     pub const fn as_deca(&self) -> Quantity<Dim, super::Deca> { self.as_prefix() }
+    pub const fn as_base(&self) -> Quantity<Dim, super::Base> { self.as_prefix() }
+    pub const fn as_deci(&self) -> Quantity<Dim, super::Deci> { self.as_prefix() }
+    pub const fn as_centi(&self) -> Quantity<Dim, super::Centi> { self.as_prefix() }
+    pub const fn as_milli(&self) -> Quantity<Dim, super::Milli> { self.as_prefix() }
+    pub const fn as_micro(&self) -> Quantity<Dim, super::Micro> { self.as_prefix() }
+    pub const fn as_nano(&self) -> Quantity<Dim, super::Nano> { self.as_prefix() }
+    pub const fn as_pico(&self) -> Quantity<Dim, super::Pico> { self.as_prefix() }
+    pub const fn as_femto(&self) -> Quantity<Dim, super::Femto> { self.as_prefix() }
+    pub const fn as_atto(&self) -> Quantity<Dim, super::Atto> { self.as_prefix() }
+}
+
+/// Consuming converters.
+impl<Dim, P: Prefix> Quantity<Dim, P> {
+    pub const fn into_exa(self) -> Quantity<Dim, super::Exa> { self.as_prefix() }
+    pub const fn into_peta(self) -> Quantity<Dim, super::Peta> { self.as_prefix() }
+    pub const fn into_tera(self) -> Quantity<Dim, super::Tera> { self.as_prefix() }
+    pub const fn into_giga(self) -> Quantity<Dim, super::Giga> { self.as_prefix() }
+    pub const fn into_mega(self) -> Quantity<Dim, super::Mega> { self.as_prefix() }
+    pub const fn into_kilo(self) -> Quantity<Dim, super::Kilo> { self.as_prefix() }
+    pub const fn into_hecto(self) -> Quantity<Dim, super::Hecto> { self.as_prefix() }
+    pub const fn into_deca(self) -> Quantity<Dim, super::Deca> { self.as_prefix() }
+    pub const fn into_base(self) -> Quantity<Dim, super::Base> { self.as_prefix() }
+    pub const fn into_deci(self) -> Quantity<Dim, super::Deci> { self.as_prefix() }
+    pub const fn into_centi(self) -> Quantity<Dim, super::Centi> { self.as_prefix() }
+    pub const fn into_milli(self) -> Quantity<Dim, super::Milli> { self.as_prefix() }
+    pub const fn into_micro(self) -> Quantity<Dim, super::Micro> { self.as_prefix() }
+    pub const fn into_nano(self) -> Quantity<Dim, super::Nano> { self.as_prefix() }
+    pub const fn into_pico(self) -> Quantity<Dim, super::Pico> { self.as_prefix() }
+    pub const fn into_femto(self) -> Quantity<Dim, super::Femto> { self.as_prefix() }
+    pub const fn into_atto(self) -> Quantity<Dim, super::Atto> { self.as_prefix() }
+}
+
+/// Private/internal constructors.
+impl<Dim, P: Prefix> Quantity<Dim, P> {
+    const fn from_exa(q: Quantity<Dim, super::Exa>) -> Self { q.as_prefix() }
+    const fn from_peta(q: Quantity<Dim, super::Peta>) -> Self { q.as_prefix() }
+    const fn from_tera(q: Quantity<Dim, super::Tera>) -> Self { q.as_prefix() }
+    const fn from_giga(q: Quantity<Dim, super::Giga>) -> Self { q.as_prefix() }
+    const fn from_mega(q: Quantity<Dim, super::Mega>) -> Self { q.as_prefix() }
+    const fn from_kilo(q: Quantity<Dim, super::Kilo>) -> Self { q.as_prefix() }
+    const fn from_hecto(q: Quantity<Dim, super::Hecto>) -> Self { q.as_prefix() }
+    const fn from_deca(q: Quantity<Dim, super::Deca>) -> Self { q.as_prefix() }
+    const fn from_base(q: Quantity<Dim, super::Base>) -> Self { q.as_prefix() }
+    const fn from_deci(q: Quantity<Dim, super::Deci>) -> Self { q.as_prefix() }
+    const fn from_centi(q: Quantity<Dim, super::Centi>) -> Self { q.as_prefix() }
+    const fn from_milli(q: Quantity<Dim, super::Milli>) -> Self { q.as_prefix() }
+    const fn from_micro(q: Quantity<Dim, super::Micro>) -> Self { q.as_prefix() }
+    const fn from_nano(q: Quantity<Dim, super::Nano>) -> Self { q.as_prefix() }
+    const fn from_pico(q: Quantity<Dim, super::Pico>) -> Self { q.as_prefix() }
+    const fn from_femto(q: Quantity<Dim, super::Femto>) -> Self { q.as_prefix() }
+    const fn from_atto(q: Quantity<Dim, super::Atto>) -> Self { q.as_prefix() }
+}
+
+/// Const arithmetic impls.
+impl<Dim, P: Prefix> Quantity<Dim, P> {
+    pub const fn add<D>(self, rhs: Quantity<Dim, P>) -> Self { Self::from_base(Quantity::<Dim, super::Base>::new(self.into_base().into_f32() + rhs.into_base().into_f32())) }
+    pub const fn sub(self, rhs: Quantity<Dim, P>) -> Self { Self::from_base(Quantity::<Dim, super::Base>::new(self.into_base().into_f32() - rhs.into_base().into_f32())) }
+    pub const fn rem(self, rhs: Quantity<Dim, P>) -> Self { Self::from_base(Quantity::<Dim, super::Base>::new(self.into_base().into_f32() % rhs.into_base().into_f32())) }
+    pub const fn neg(self) -> Self { Self::from_base(Quantity::<Dim, super::Base>::new(-self.into_base().as_f32())) }
 }

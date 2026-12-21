@@ -1,7 +1,9 @@
 use core::marker::PhantomData;
 use core::ops::{Mul, Div, Add, Sub, Rem, Neg};
 
-mod quantity;
+// u_TODO dont make all this stuff pub eventually
+
+pub mod quantity;
 
 pub trait Prefix { const EXP: i32; }
 
